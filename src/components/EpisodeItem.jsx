@@ -1,5 +1,4 @@
-function EpisodeItem(title, rating, duration) {
-  let votes = 0;
+function EpisodeItem({ title, rating, duration }) {  let votes = 0;
 
   const addVote = () => {
     votes = votes + 1;
