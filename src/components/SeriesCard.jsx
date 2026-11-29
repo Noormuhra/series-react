@@ -9,17 +9,15 @@ function SeriesCard({
   ended,
   nextYear,
   seasons,
+  saved,
+  onSave,
 }) {
-    const [saved, setSaved] = useState(false);
-    const [showEpisodes, setShowEpisodes] = useState(false);
+  const [showEpisodes, setShowEpisodes] = useState(false);
 
+  function handleShowEpisodes() {
+    setShowEpisodes(!showEpisodes);
+  }
 
-function handleSave() {
-  setSaved(!saved);
-}
-function handleShowEpisodes() {
-  setShowEpisodes(!showEpisodes);
-}
   return (
     <article className={saved ? "series-card series-card--saved" : "series-card"}>
       <div className="series-card__top">
@@ -39,20 +37,21 @@ function handleShowEpisodes() {
 
       {nextYear && (
         <p className="series-card__next">עונה חדשה ב־{nextYear}</p>
-       )}
-         
-      <div className="series-card__actions">
-      <button className="btn" onClick={handleSave}>
-       {saved ? "★ שמורה" : "☆ לשמור"}
-       </button>
+      )}
 
-       <button className="btn" onClick={handleShowEpisodes}>
-       {showEpisodes ? "הסתר פרקים" : "הצג פרקים"}
-     </button>
-    </div>
-        {showEpisodes && (
-           <SeasonList seasons={seasons} />
-       )}
+      <div className="series-card__actions">
+        <button className="btn" onClick={onSave}>
+          {saved ? "★ שמורה" : "☆ לשמור"}
+        </button>
+
+        <button className="btn" onClick={handleShowEpisodes}>
+          {showEpisodes ? "הסתר פרקים" : "הצג פרקים"}
+        </button>
+      </div>
+
+      {showEpisodes && (
+        <SeasonList seasons={seasons} />
+      )}
     </article>
   );
 }
